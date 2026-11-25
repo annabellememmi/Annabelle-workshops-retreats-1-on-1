@@ -87,6 +87,22 @@
   #c1 .rule { display: none; }
   #c1 .ol { top: 130px; }
   #c1 .t-fr2 { font-size: 30px; }
+  /* business: warm orange family, Hebrew, same layout as the olim cards */
+  .bizo { background: radial-gradient(ellipse 75% 60% at 85% 85%, rgba(232,180,142,.55), transparent 70%), linear-gradient(160deg, #FBF5EE, #F6E4D3); color: #3A2A22; }
+  .bizo .kicker { color: #C67C47; }
+  .bizo .ol--he { left: auto; right: 90px; direction: rtl; text-align: right; }
+  .bizo .t-fr { color: #3A2A22; }
+  .bizo .t-fr em { color: #C67C47; }
+  .bizo .t-fr2 { font-size: 32px; color: #5A4034; }
+  .bizo .pill { background: #C67C47; color: #FFF8F1; }
+  .bizo .photo { right: auto; left: 80px; box-shadow: 0 0 0 10px #FBF5EE, 0 0 0 12px rgba(198,124,71,.5), 0 30px 60px -20px rgba(85,44,39,.4); }
+  .bizo .two__line { background: rgba(198,124,71,.45); }
+  .bizo .two .two__he--l { text-align: right !important; }
+  #c4 .ol, #c5 .ol, #c6 .ol, #c7 .ol { top: 150px; }
+  #c4 .photo, #c5 .photo, #c6 .photo, #c7 .photo { top: 165px; }
+  #c4 .foot--olim, #c5 .foot--olim, #c6 .foot--olim, #c7 .foot--olim { bottom: 140px; left: 80px; right: 80px; }
+  #c4 .foot--olim > div, #c5 .foot--olim > div, #c6 .foot--olim > div, #c7 .foot--olim > div { width: 100%; }
+  .bizo .two p { font-size: 23px !important; }
 </style>
 </head>
 <body>
@@ -173,40 +189,76 @@
 </div>
 
 
-<div class="card biz" id="c4">
-  <p class="kicker">לעצמאיות ולעסקים</p>
-  <h1>פגישת<br><em>פיצוח</em></h1>
-  <p class="sub">לראות בבהירות מה עוצר את העסק,<br>ולצאת עם תוכנית פעולה לחודש הקרוב</p>
-  <span class="pill">שעה וחצי עד שעתיים</span>
-  <div class="rule"></div>
-  <div class="foot"><img src="../img/logo-white.png" alt=""><p><b>אנאבל ממי</b>ליווי אנשים וארגונים בתהליכי שינוי וצמיחה</p></div>
+<div class="card bizo light olim2" id="c4">
+  <div class="ol ol--he">
+    <p class="kicker">לעצמאיות ולעסקים</p>
+    <h2 class="t-fr">פגישת<br><em>פיצוח</em></h2>
+    <p class="t-fr2">לראות בבהירות מה עוצר את העסק, ולצאת עם תוכנית פעולה לחודש הקרוב</p>
+    <span class="pill">שעה וחצי עד שעתיים · בזום או בתלמי אלעזר</span>
+  </div>
+  <img class="photo" src="annabelle-blue.jpg" alt="">
+  <div class="foot foot--olim"><img src="../img/logo-white.png" alt=""><div>
+    <b>אנאבל ממי · ליווי עסקי</b>
+    <div class="two">
+      <p class="two__he">חשיבה אסטרטגית ופרויקטלית מניסיון בדלויט ובהובלת צמיחה של ארגונים: תוכנית ברורה, סדרי עדיפויות וצעדים שאפשר לבצע.</p>
+      <i class="two__line"></i>
+      <p class="two__he two__he--l">אימון מנטלי ורגשי מבית הספר למנהיגות תודעתית: לזהות ולשחרר את מה שתוקע מבפנים, ולהתקדם בביטחון.</p>
+    </div>
+  </div></div>
 </div>
 
-<div class="card biz" id="c5">
-  <p class="kicker">לעצמאיות ולעסקים</p>
-  <h1>ליווי<br><em>עסקי</em></h1>
-  <p class="sub">פגישה שבועית לבנות יחד את הצעד הבא:<br>אסטרטגיה, צמיחה וביצוע</p>
-  <span class="pill">3 חודשים</span>
-  <div class="rule"></div>
-  <div class="foot"><img src="../img/logo-white.png" alt=""><p><b>אנאבל ממי</b>ליווי אנשים וארגונים בתהליכי שינוי וצמיחה</p></div>
+<div class="card bizo light olim2" id="c5">
+  <div class="ol ol--he">
+    <p class="kicker">לעצמאיות ולעסקים</p>
+    <h2 class="t-fr">ליווי<br><em>עסקי</em></h2>
+    <p class="t-fr2">פגישה שבועית לבנות יחד את הצעד הבא בעסק: אסטרטגיה, צמיחה וביצוע</p>
+    <span class="pill">ליווי · 3 חודשים</span>
+  </div>
+  <img class="photo" src="annabelle-blue.jpg" alt="">
+  <div class="foot foot--olim"><img src="../img/logo-white.png" alt=""><div>
+    <b>אנאבל ממי · ליווי עסקי</b>
+    <div class="two">
+      <p class="two__he">חשיבה אסטרטגית ופרויקטלית מניסיון בדלויט ובהובלת צמיחה של ארגונים: תוכנית ברורה, סדרי עדיפויות וצעדים שאפשר לבצע.</p>
+      <i class="two__line"></i>
+      <p class="two__he two__he--l">אימון מנטלי ורגשי מבית הספר למנהיגות תודעתית: לזהות ולשחרר את מה שתוקע מבפנים, ולהתקדם בביטחון.</p>
+    </div>
+  </div></div>
 </div>
 
-<div class="card biz" id="c6">
-  <p class="kicker">לעצמאיות ולעסקים</p>
-  <h1>ליווי<br><em>עסקי</em></h1>
-  <p class="sub">תהליך צמיחה מלא לעסק שלך,<br>עם פגישה שבועית</p>
-  <span class="pill">6 חודשים</span>
-  <div class="rule"></div>
-  <div class="foot"><img src="../img/logo-white.png" alt=""><p><b>אנאבל ממי</b>ליווי אנשים וארגונים בתהליכי שינוי וצמיחה</p></div>
+<div class="card bizo light olim2" id="c6">
+  <div class="ol ol--he">
+    <p class="kicker">לעצמאיות ולעסקים</p>
+    <h2 class="t-fr">ליווי<br><em>עסקי</em></h2>
+    <p class="t-fr2">תהליך צמיחה מלא לעסק שלך, עם פגישה שבועית ותוכנית שמתעדכנת לאורך הדרך</p>
+    <span class="pill">ליווי · 6 חודשים</span>
+  </div>
+  <img class="photo" src="annabelle-blue.jpg" alt="">
+  <div class="foot foot--olim"><img src="../img/logo-white.png" alt=""><div>
+    <b>אנאבל ממי · ליווי עסקי</b>
+    <div class="two">
+      <p class="two__he">חשיבה אסטרטגית ופרויקטלית מניסיון בדלויט ובהובלת צמיחה של ארגונים: תוכנית ברורה, סדרי עדיפויות וצעדים שאפשר לבצע.</p>
+      <i class="two__line"></i>
+      <p class="two__he two__he--l">אימון מנטלי ורגשי מבית הספר למנהיגות תודעתית: לזהות ולשחרר את מה שתוקע מבפנים, ולהתקדם בביטחון.</p>
+    </div>
+  </div></div>
 </div>
 
-<div class="card biz" id="c7">
-  <p class="kicker">לעצמאיות ולעסקים</p>
-  <h1>פגישה<br><em>ממוקדת</em></h1>
-  <p class="sub">שעה ורבע לנושא אחד שחשוב לך עכשיו</p>
-  <span class="pill">פגישה בודדת</span>
-  <div class="rule"></div>
-  <div class="foot"><img src="../img/logo-white.png" alt=""><p><b>אנאבל ממי</b>ליווי אנשים וארגונים בתהליכי שינוי וצמיחה</p></div>
+<div class="card bizo light olim2" id="c7">
+  <div class="ol ol--he">
+    <p class="kicker">לעצמאיות ולעסקים</p>
+    <h2 class="t-fr">פגישה<br><em>ממוקדת</em></h2>
+    <p class="t-fr2">שעה ורבע לנושא אחד שחשוב לך עכשיו בעסק</p>
+    <span class="pill">פגישה בודדת</span>
+  </div>
+  <img class="photo" src="annabelle-blue.jpg" alt="">
+  <div class="foot foot--olim"><img src="../img/logo-white.png" alt=""><div>
+    <b>אנאבל ממי · ליווי עסקי</b>
+    <div class="two">
+      <p class="two__he">חשיבה אסטרטגית ופרויקטלית מניסיון בדלויט ובהובלת צמיחה של ארגונים: תוכנית ברורה, סדרי עדיפויות וצעדים שאפשר לבצע.</p>
+      <i class="two__line"></i>
+      <p class="two__he two__he--l">אימון מנטלי ורגשי מבית הספר למנהיגות תודעתית: לזהות ולשחרר את מה שתוקע מבפנים, ולהתקדם בביטחון.</p>
+    </div>
+  </div></div>
 </div>
 
 <div class="card org" id="c8">
