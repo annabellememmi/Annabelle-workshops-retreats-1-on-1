@@ -141,7 +141,9 @@ place(pair, anchor=anchor_r, angle=RA, target=ang_pt(f('rpos', -36), RING + f('r
 # left pair: a mirror image of the right pair, at the height the right pair had before (about -25 degrees, mirrored)
 mir = pair[:, ::-1]
 anchor_l = (band.shape[1] - 1 - anchor_r[0], anchor_r[1])
-place(mir, anchor=anchor_l, angle=-RA, target=ang_pt(180 - f('lpos', -14), RING + f('lr', -6)), stops=FULL, behind=True)
+_thL = 180 - f('lpos', -14)
+_thR = f('rpos', -36)
+place(mir, anchor=anchor_l, angle=-RA + (_thL - (180 - _thR)), target=ang_pt(_thL, RING + f('lr', -6)), stops=FULL, behind=True)
 
 # spiral alone at the bottom, as in the split version, coloured green at its heart and warm toward the outside
 _sp = (spiral_in | _arc | _stem) & (band > 20)
