@@ -141,12 +141,12 @@ place(pair, anchor=anchor_r, angle=RA, target=ang_pt(f('rpos', -36), RING + f('r
 # left pair: a mirror image of the right pair, at the height the right pair had before (about -25 degrees, mirrored)
 mir = pair[:, ::-1]
 anchor_l = (band.shape[1] - 1 - anchor_r[0], anchor_r[1])
-place(mir, anchor=anchor_l, angle=-RA, target=ang_pt(180 - f('lpos', -25), RING + f('lr', -6)), stops=FULL, behind=True)
+place(mir, anchor=anchor_l, angle=-RA, target=ang_pt(180 - f('lpos', -14), RING + f('lr', -6)), stops=FULL, behind=True)
 
 # spiral alone at the bottom, as in the split version, coloured green at its heart and warm toward the outside
 _sp = (spiral_in | _arc | _stem) & (band > 20)
 _n, _lab, _st, _ = cv2.connectedComponentsWithStats(_sp.astype(np.uint8), 8)
-_keep = np.isin(_lab, [i for i in range(1, _n) if _st[i, 4] >= 60])
+_keep = np.isin(_lab, [i for i in range(1, _n) if _st[i, 4] >= 400])
 spiral = m(_sp & _keep)
 place(spiral, anchor=(215, 92), angle=0, target=(C[0] + 10, C[1] + R + f('sy', 29)), stops=FULL, hcenter=C[0], hhalf=f('hh', 322) * K / 1.9)
 
