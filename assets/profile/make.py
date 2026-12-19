@@ -11,7 +11,7 @@ CX, CY, SIDE = [int(v) for v in sys.argv[2:5]]
 
 W = 1080
 BG = (251, 248, 243)
-C = (540, 430)      # photo circle centre
+C = (540, 410)      # photo circle centre
 R = 318             # photo circle radius
 RING = 338          # gradient ring radius
 
@@ -67,12 +67,12 @@ for i in range(1, n):
 crop = np.where(keep, crop, 0).astype(np.uint8)
 ys, xs = np.nonzero(crop > 20)
 crop = crop[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-LW = 820
+LW = 760
 lh = int(crop.shape[0] * LW / crop.shape[1])
 lotus = Image.fromarray(crop).resize((LW, lh), Image.LANCZOS)
 la2 = np.asarray(lotus, np.float32) / 255
 halo = np.asarray(Image.fromarray((la2 * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.5)), np.float32) / 255
-lx, ly = C[0] - LW // 2, C[1] + R - int(lh * 0.40)
+lx, ly = C[0] - LW // 2, C[1] + R - int(lh * 0.16)
 t = np.linspace(0, 1, LW)[None, :].repeat(lh, 0)
 col = ramp(np.abs(t - 0.5) * 2)         # green in the middle, warm toward the leaf tips
 reg = canvas[ly:ly + lh, lx:lx + LW]
