@@ -84,7 +84,7 @@ def trimmed(arr):
     return arr[ys.min():ys.max() + 1, xs.min():xs.max() + 1], xs.min(), ys.min()
 
 
-def place(mask_arr, anchor, angle, target, stops, behind=False, front_over_photo=True, kk=None, hcenter=None, hhalf=None):
+def place(mask_arr, anchor, angle, target, stops, behind=False, front_over_photo=True, kk=None, hcenter=None, hhalf=None, halo_on=True):
     K_ = kk or K
     """scale, rotate about anchor (in logo pixels) and put anchor at target (canvas px)."""
     arr = np.asarray(Image.fromarray(mask_arr.astype(np.uint8)).resize(
@@ -115,7 +115,8 @@ def place(mask_arr, anchor, angle, target, stops, behind=False, front_over_photo
         t = np.abs(xx - hcenter) / hhalf
     col = ramp(t, stops)
     global canvas
-    canvas = canvas * (1 - halo[..., None]) + BG * halo[..., None]
+    if halo_on:
+        canvas = canvas * (1 - halo[..., None]) + BG * halo[..., None]
     canvas = canvas * (1 - a[..., None]) + col * a[..., None]
 
 
@@ -153,7 +154,7 @@ _sp = (spiral_in | _arc | _stem) & (band > 20)
 _n, _lab, _st, _ = cv2.connectedComponentsWithStats(_sp.astype(np.uint8), 8)
 _keep = np.isin(_lab, [i for i in range(1, _n) if _st[i, 4] >= 400])
 spiral = m(_sp & _keep)
-place(spiral, anchor=(215, 92), angle=0, target=(C[0] + 10, C[1] + R + f('sy', 22)), stops=FULL, hcenter=C[0], hhalf=f('hh', 322) * f('ks', 1.275) / 1.9, kk=f('ks', 1.275))
+place(spiral, anchor=(215, 92), angle=0, target=(C[0] + 10, C[1] + R + f('sy', 22)), stops=FULL, hcenter=C[0], hhalf=f('hh', 322) * f('ks', 1.275) / 1.9, kk=f('ks', 1.275), halo_on=False)
 
 Image.fromarray(canvas.clip(0, 255).astype(np.uint8)).save(OUT, quality=95)
 print('ok')
