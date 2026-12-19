@@ -154,7 +154,7 @@ _sp = (spiral_in | _arc | _stem) & (band > 20)
 _n, _lab, _st, _ = cv2.connectedComponentsWithStats(_sp.astype(np.uint8), 8)
 _keep = np.isin(_lab, [i for i in range(1, _n) if _st[i, 4] >= 400])
 spiral = m(_sp & _keep)
-place(spiral, anchor=(215, 92), angle=0, target=(C[0] + 10, C[1] + R + f('sy', 22)), stops=FULL, hcenter=C[0], hhalf=f('hh', 322) * f('ks', 1.275) / 1.9, kk=f('ks', 1.275), halo_on=False)
+place(spiral, anchor=(215, 92), angle=0, target=(C[0] + 10, C[1] + R + f('sy', 22)), stops=FULL, hcenter=C[0], hhalf=f('hh', 322) * f('ks', 1.275) / 1.9, kk=f('ks', 1.275), halo_on=True)
 
 Image.fromarray(canvas.clip(0, 255).astype(np.uint8)).save(OUT, quality=95)
 print('ok')
