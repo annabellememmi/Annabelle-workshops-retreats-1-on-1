@@ -40,7 +40,7 @@ yy, xx = np.mgrid[0:W, 0:W].astype(np.float32)
 
 # photo (same crop as before: zoomed out, figure centred)
 ph = ImageOps.exif_transpose(Image.open(PHOTO)).convert('RGB')
-CX, CY, SIDE = int(f('px', 800)), int(f('py', 1660)), int(f('ps', 1260))
+CX, CY, SIDE = int(f('px', 755)), int(f('py', 1610)), int(f('ps', 1260))
 ph = ph.crop((CX - SIDE // 2, CY - SIDE // 2, CX + SIDE // 2, CY + SIDE // 2)).resize((2 * R, 2 * R), Image.LANCZOS)
 pm = Image.new('L', (8 * R, 8 * R), 0)
 ImageDraw.Draw(pm).ellipse((0, 0, 8 * R - 1, 8 * R - 1), fill=255)
