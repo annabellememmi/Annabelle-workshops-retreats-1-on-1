@@ -14,7 +14,7 @@ BG = np.array((251, 248, 243), np.float32)
 C = (540, int(f('cy', 520)))
 R = int(f('r', 300))
 RING = R + 18
-K = f('k', 1.9)
+K = f('k', 1.615)
 
 COOL = [(0.00, '#415B44'), (0.35, '#A88A66'), (0.70, '#C67C47'), (1.00, '#A9563A')]
 WARM = [(0.00, '#6E4B3A'), (0.5, '#A9563A'), (1.00, '#C67C47')]
@@ -89,6 +89,9 @@ def place(mask_arr, anchor, angle, target, stops, behind=False, front_over_photo
     """scale, rotate about anchor (in logo pixels) and put anchor at target (canvas px)."""
     arr = np.asarray(Image.fromarray(mask_arr.astype(np.uint8)).resize(
         (int(mask_arr.shape[1] * K_), int(mask_arr.shape[0] * K_)), Image.LANCZOS), np.float32)
+    _th = int(f('thick', 3))
+    if _th:
+        arr = np.asarray(Image.fromarray(arr.astype(np.uint8)).filter(ImageFilter.MaxFilter(_th)).filter(ImageFilter.GaussianBlur(0.6)), np.float32)
     ax, ay = anchor[0] * K_, anchor[1] * K_
     S = 900
     big = np.zeros((S, S), np.float32)
@@ -150,7 +153,7 @@ _sp = (spiral_in | _arc | _stem) & (band > 20)
 _n, _lab, _st, _ = cv2.connectedComponentsWithStats(_sp.astype(np.uint8), 8)
 _keep = np.isin(_lab, [i for i in range(1, _n) if _st[i, 4] >= 400])
 spiral = m(_sp & _keep)
-place(spiral, anchor=(215, 92), angle=0, target=(C[0] + 10, C[1] + R + f('sy', 22)), stops=FULL, hcenter=C[0], hhalf=f('hh', 322) * f('ks', 1.5) / 1.9, kk=f('ks', 1.5))
+place(spiral, anchor=(215, 92), angle=0, target=(C[0] + 10, C[1] + R + f('sy', 22)), stops=FULL, hcenter=C[0], hhalf=f('hh', 322) * f('ks', 1.275) / 1.9, kk=f('ks', 1.275))
 
 Image.fromarray(canvas.clip(0, 255).astype(np.uint8)).save(OUT, quality=95)
 print('ok')
