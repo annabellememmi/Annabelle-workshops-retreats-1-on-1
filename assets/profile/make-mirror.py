@@ -11,10 +11,10 @@ f = lambda k, d: float(P.get(k, d))
 
 W = 1080
 BG = np.array((251, 248, 243), np.float32)
-C = (540, int(f('cy', 520)))
-R = int(f('r', 300))
+C = (540, int(f('cy', 515)))
+R = int(f('r', 345))
 RING = R + 18
-K = f('k', 1.615)
+K = f('k', 1.45)
 
 COOL = [(0.00, '#415B44'), (0.35, '#A88A66'), (0.70, '#C67C47'), (1.00, '#A9563A')]
 WARM = [(0.00, '#6E4B3A'), (0.5, '#A9563A'), (1.00, '#C67C47')]
@@ -70,7 +70,7 @@ inner_l, outer_l_all, spiral_in, inner_r, outer_r = by_x[75], by_x[40], by_x[186
 gy, gx = np.mgrid[0:band.shape[0], 0:band.shape[1]]
 _d = np.hypot(gx - 215, gy - 92)
 _arc = outer_l_all & (_d < float(P.get("ad", 54)))
-_stem = outer_l_all & (gx >= 186) & (gy >= 118)
+_stem = outer_l_all & (gx >= 186) & (gy >= 118) & (gy < f('stemcut', 150))
 leaf_l = outer_l_all & ~_arc & ~_stem
 arc_stem = outer_l_all & ~leaf_l & (gy < f('stem', 160))
 
@@ -138,6 +138,16 @@ ys, xs = np.nonzero(src > 0)
 ok = (xs + dx >= 0) & (xs + dx < band.shape[1]) & (ys + dy >= 0) & (ys + dy < band.shape[0])
 shifted[ys[ok] + dy, xs[ok] + dx] = src[ys[ok], xs[ok]]
 pair = np.maximum(pair, shifted)
+_sq = f('squeeze', 1.0)
+if _sq != 1.0:
+    _w = pair.shape[1]
+    _ax = f('rax', 205)
+    _img = Image.fromarray(pair.astype(np.uint8)).resize((int(_w * _sq), pair.shape[0]), Image.LANCZOS)
+    _new = np.zeros_like(pair)
+    _off = int(_ax - _ax * _sq)
+    _a = np.asarray(_img, np.float32)
+    _new[:, _off:_off + _a.shape[1]] = _a[:, :max(0, min(_a.shape[1], _new.shape[1] - _off))]
+    pair = _new
 anchor_r = (f('rax', 205), f('ray', 142))
 RA = f('ra', 20)
 place(pair, anchor=anchor_r, angle=RA, target=ang_pt(f('rpos', -36), RING + f('rr', -6)), stops=FULL, behind=True)
